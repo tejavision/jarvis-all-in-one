@@ -1,0 +1,148 @@
+JARVIS — CAPTAIN EDITION 1.0
+Windows desktop assistant | Python source package | 6 November 2026
+
+START IN THREE STEPS
+1. Right-click Jarvis-All-in-One.zip > Extract All. Open the extracted folder.
+   Do not run files from inside the ZIP preview.
+2. Double-click install.bat for a setup check, then START-JARVIS.bat.
+   If Python is missing, install Python 3.10 or newer using the normal
+   Windows installer: https://www.python.org/downloads/windows/
+   Include Tcl/Tk and enable Add python.exe to PATH. Reopen the launcher.
+3. For AI: AI Settings > choose provider > enter your API key > Load models >
+   select a TEXT/CHAT model > Apply & start chatting. Ask a short question.
+
+This ZIP includes the application, Windows launchers, guides and source.
+Python, AI models and provider API credits are NOT bundled.
+No pip install, compiler, administrator access or security-setting change
+is part of setup. install.bat checks prerequisites; it does not download them.
+Grok (xAI) and Groq are DIFFERENT companies; use the key for the right provider.
+
+API PROVIDERS
+Grok (xAI): https://console.x.ai/
+Groq:       https://console.groq.com/keys
+Gemini:     https://aistudio.google.com/apikey
+Ollama:     https://ollama.com/download (optional local AI)
+
+Create your own key on the provider site. Never send it in a chat or screenshot.
+Enter it into the masked key box. Keys are held in memory for this run only.
+Close Jarvis to clear them. You must re-enter the key next launch, unless you
+supply XAI_API_KEY, GROQ_API_KEY or GEMINI_API_KEY in the launch environment.
+Provider and model preferences are saved, but API keys are never saved to JSON.
+API billing/quota is separate from any consumer chat subscription. Check the
+provider's current console pricing and available quota. No free usage promised.
+There are no automatic retries or automatic switches to another provider.
+
+Load models uses your account's current model list. Choose a text/chat model.
+Audio, video, image, embedding and some special models cannot answer normal
+chat requests. Filtering is best-effort. You may type an exact model ID instead.
+If the provider retires a model, reload the list and choose another one.
+Ollama requires its own installation and a downloaded local text model.
+Jarvis connects to Ollama at http://127.0.0.1:11434. Hardware/memory requirements
+and speed depend on the model; this ZIP does not include a model.
+
+WHAT YOU CAN DO
+- AI conversation through Grok, Groq, Gemini or local Ollama.
+- Ask for Telugu or English text replies, explanations and coding help.
+- Push-to-talk English input using Windows speech recognition, when available.
+- Spoken replies through installed Windows voices; optional checkbox.
+- Open Notepad, Calculator, File Explorer, Paint and supported websites.
+- Search Google, YouTube, Wikipedia and weather results in your browser.
+- Save notes and tasks; mark tasks complete.
+- Run timers and 25-minute study sessions.
+- Safe arithmetic, local date/time, basic system information, export chat.
+
+EXAMPLE COMMANDS
+  open youtube
+  open notepad
+  search JEE physics practice
+  youtube Telugu songs
+  weather Visakhapatnam
+  wikipedia black holes
+  calculate (150 * 3) / 5
+  note Revise chemical bonding tomorrow
+  notes
+  todo Finish 20 maths questions
+  tasks
+  done 1
+  timer 10 minutes drink water
+  study 25
+  timers
+  cancel timer 1
+  ask Explain Newton's laws in Telugu
+  time
+  date
+  system info
+  help
+
+VOICE
+Click Listen, wait a moment, and speak. Speech recognition starts a Windows
+component and can take a moment to become ready. The recognized text appears
+in the input box. Review/edit it and press Send. It is not executed automatically.
+There is no always-on wake word or background microphone recording.
+The input implementation uses System.Speech and an installed en-* recognizer.
+Telugu voice recognition is not included. Telugu typed AI chat is supported;
+spoken Telugu output depends on a compatible voice, and is not guaranteed.
+Spoken replies use the Windows default System.Speech voice. Long replies are
+not automatically spoken; medium replies may be shortened for speech.
+
+If Listen is unavailable:
+- Run DIAGNOSE.bat. Look for an installed English recognizer.
+- In Windows Settings, check your microphone input and allow desktop apps to
+  access it. The location of these controls varies by Windows version.
+- Check language/speech settings for an installed English speech component.
+- Some Windows editions or managed PCs do not expose a compatible recognizer.
+  Continue with typed commands. Voice is optional.
+If speech overlaps your microphone input, turn off Spoken replies and retry.
+
+PRIVACY AND CONTROL
+Local commands do not send chat to an AI service. Web searches open your browser.
+The 'Send unrecognized commands to AI' checkbox is OFF at each launch and turns
+ON when you Apply AI Settings. 'ask ...' explicitly requests AI even when OFF.
+AI requests send the question plus up to six previous AI question/answer pairs
+and Jarvis's instruction prompt to the selected provider. Provider terms and
+retention policies apply. For Grok, application response storage is disabled.
+Notes/tasks are not automatically sent. Text you paste into a question is sent.
+API keys travel only to fixed provider HTTPS endpoints; redirects are blocked.
+Chat is kept in memory and is not automatically saved. Export chat saves the
+visible conversation as plain UTF-8 text in a location you choose.
+New conversation clears visible chat and AI context. Changing provider/model
+resets AI context; previous visible chat remains until New conversation.
+AI output is text only. Jarvis never executes model-generated code or commands.
+It does not read your emails, send messages, delete files or control arbitrary apps.
+No remote desktop control, webcam capture, auto-start service or admin privileges.
+
+DATA AND TIMERS
+Windows data: %LOCALAPPDATA%\CaptainJarvis\data.json
+Contains notes, tasks, pending timers and non-secret preferences in plain JSON.
+Back up that folder if needed. Do not share it if it contains private notes.
+Timers notify while Jarvis is open and the computer is awake. Closing the app
+or sleeping Windows stops timely notification; overdue timers are reported on
+next launch/resume. This is not a background alarm service.
+Run one Jarvis instance at a time to avoid conflicting writes to the data file.
+To remove Jarvis, close it and delete its extracted application folder. Delete
+its separate CaptainJarvis data folder only if you want to erase saved data too.
+
+TROUBLESHOOTING
+Launcher opens in Notepad:
+  The filename may be install.bat.txt. In File Explorer show file extensions.
+  Use the original .bat files from the extracted ZIP, or open Command Prompt
+  in that folder and run: py -3 jarvis.py
+Python window disappears:
+  Use START-JARVIS.bat; it keeps launch failures visible. Run DIAGNOSE.bat.
+Windows blocks a script:
+  Do not disable Smart App Control or Defender. If normal execution is allowed,
+  open Command Prompt in the extracted folder and run: py -3 jarvis.py
+  If your organization's policy blocks Python too, ask its administrator.
+API 401/403: verify provider, key permissions, regional access and account status.
+API 429: check rate limit/quota/billing. Wait before manually retrying.
+API 404: reload models. The chosen model may no longer exist for your account.
+Timeout: check internet, provider status, or that local Ollama is running.
+Answer blank: choose another text model; reasoning/output limits can cause this.
+No live answers: AI chat has no web-search tool. 'search ...' opens real browser
+  results; the app does not fetch those pages into the AI conversation.
+
+VALIDATION / LIMITS
+See VALIDATION.txt for checks performed on this build. Real Windows microphone,
+speaker, launcher and paid API calls must be tested on your PC/account. There
+are no embedded credentials. This is an independent assistant, not affiliated
+with Marvel or any AI provider, and not an unrestricted autonomous PC agent.

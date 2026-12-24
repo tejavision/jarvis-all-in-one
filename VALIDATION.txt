@@ -1,0 +1,35 @@
+JARVIS CAPTAIN EDITION — BUILD VALIDATION
+Build date: 2026-11-06
+Environment: Linux, Python 3.12.14; no graphical display or Windows runtime.
+
+PASSED: 27 automated tests (python -m unittest discover -s tests -v)
+- Safe arithmetic and rejection of code execution / oversized powers.
+- Notes and tasks persisted through restart, including Unicode text.
+- Invalid task indices cannot change a task.
+- Timers fire once, survive restart, validate bounds and can be cancelled.
+- Website query encoding and allowlisted application routing.
+- Unknown commands do not launch a process.
+- Corrupt or malformed saved data is preserved for recovery.
+- Atomic JSON writes leave no temporary files.
+- Mocked requests/responses for Grok, Groq, Gemini and Ollama.
+- Grok response storage disabled; provider auth headers and Gemini role mapping.
+- Conversation history bounded; local Ollama receives no API key.
+- Missing credentials, empty output, timeout and HTTP errors handled.
+- API error text does not reveal an echoed secret.
+- HTTP redirects and malformed model IDs rejected.
+- Provider model lists parsed/filtered; empty model lists reported.
+
+PASSED: Python source compilation and imports.
+PASSED: ZIP integrity and presence of launchers, guides and source checked.
+PASSED: Windows batch launchers normalized to CRLF line endings.
+
+NOT VERIFIED HERE:
+- Windows 10/11 batch execution and native desktop app launching.
+- GUI rendering/layout: this environment has no display server.
+- Microphone recognition and speaker output: requires Windows speech components.
+- Live paid API responses/model availability/account quotas: no user keys provided.
+- Local Ollama model inference: no model/server installed here.
+
+Model selection is dynamic. Provider schemas were checked against official API
+reference documentation, but mocked tests are not live service validation.
+Use DIAGNOSE.bat and a short AI question on your PC for the final setup check.
